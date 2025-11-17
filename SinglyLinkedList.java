@@ -29,12 +29,12 @@ public class SinglyLinkedList {
 	public Edge getEdge(char c) {
 		Node temp = head;
 		while (temp != null) {
-			if (temp.edge.label.charAt(0) == c) {
+			if (temp.edge != null &&   temp.edge.label != null &&temp.edge.label.charAt(0) == c && !temp.edge.label.isEmpty()){
 				return temp.edge;
-			} else {
+			}
 				temp = temp.next;
 			}
-		}
+		
 		return null;
 	}
 
