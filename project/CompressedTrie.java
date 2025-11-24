@@ -114,4 +114,21 @@ public class CompressedTrie {
 		}
 		return false;
 	}
+
+
+	public void topKFrequentWordsWithPrefix(String prefix, int amount){
+        
+
+
+    }
+
+    public double getAverageFrequencyOfPrefix(String prefix){
+        return (0.0);
+    }
+
+    public char predictNextLetter(String prefix){
+        return 'a';
+    }   
+
+
 }
