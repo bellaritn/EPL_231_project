@@ -28,7 +28,7 @@ public class MinHeap {
             return null;
         }
         return contents[1];
-    } 
+    }
 
     public void insert(Edge edge) throws ArrayIndexOutOfBoundsException {
         if (isFull()) {
@@ -82,5 +82,25 @@ public class MinHeap {
         size--;
         PercolateDown(1);
         return min;
+    }
+
+    //ascending order
+    public Edge[] heapSort() {
+        Edge[] sorted = new Edge[size];
+        MinHeap tempHeap = copy();
+
+        for (int i = 0; i < sorted.length; i++) {
+            sorted[i] = tempHeap.removeMin();
+        }
+        return sorted;
+    }
+
+    private MinHeap copy() {
+        MinHeap copy = new MinHeap(this.maxsize);
+        for (int i = 1; i <= this.size; i++) {
+            copy.contents[i] = this.contents[i];
+        }
+        copy.size = this.size;
+        return copy;
     }
 }

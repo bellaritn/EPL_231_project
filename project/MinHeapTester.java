@@ -1,5 +1,4 @@
-import project.Edge;
-import project.MinHeap;
+package project;
 
 public class MinHeapTester {
     public static void main(String[] args) {
