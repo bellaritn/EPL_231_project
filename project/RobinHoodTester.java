@@ -1,6 +1,6 @@
 package project;
 
-public class Maintestrobin {
+public class RobinHoodTester {
 	    public static void main(String[] args) {
 	        RobinHoodHashing rh = new RobinHoodHashing();
 

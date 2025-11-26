@@ -1,5 +1,7 @@
 package project;
 
+import project.CompressedTrieNode;
+
 public class CompressedTrie {
 	CompressedTrieNode root; // Η ρίζα του δέντρου
 
@@ -68,7 +70,7 @@ public class CompressedTrie {
 			CompressedTrieNode oldChild = edge.child;
 
 			CompressedTrieNode mid = new CompressedTrieNode();
-			 mid.isEndOfWord = false;
+			mid.isEndOfWord = false;
 
 			mid.insertEdge(new Edge(newlabel, oldChild));
 
@@ -86,7 +88,7 @@ public class CompressedTrie {
 		node.insertEdge(new Edge(word, newChild));
 	}
 
-	public boolean search(String word) {
+	public boolean searchTrie(String word) {
 		return searchHelper(word, root);
 	}
 
@@ -115,20 +117,54 @@ public class CompressedTrie {
 		return false;
 	}
 
+	public void addImportance(String word) {
+		if (!searchTrie(word)) {
+			return;
+		}
+		return addImportanceHelper(word, root);
 
-	public void topKFrequentWordsWithPrefix(String prefix, int amount){
-        
+	}
 
+	public void topKFrequentWordsWithPrefix(String prefix, int amount) {
+		CompressedTrieNode pref =FindPrefix(prefix,root);
+		if(pref==null){
+			System.out.println("There is no such prefix");
+			return;
+		}
 
-    }
+		
+		
 
-    public double getAverageFrequencyOfPrefix(String prefix){
-        return (0.0);
-    }
+	}
 
-    public char predictNextLetter(String prefix){
-        return 'a';
-    }   
+	private CompressedTrieNode FindPrefix(String prefix, CompressedTrieNode node){
+	if (prefix == null || prefix.isEmpty()) {
+			return node;
+		}
 
+		Edge edge = node.getEdgeByFirstChar(prefix.charAt(0));
+		if (edge == null) {
+			return null;
+		}
+
+		String label = edge.label;
+		if (prefix.startsWith(label)) {
+			String next = prefix.substring(label.length());
+			return FindPrefix(next, edge.child);
+		} else if (label.startsWith(prefix)) {
+			if(label.equals(prefix)){
+			return node;
+			}
+		}
+		return null;
+	}
+
+	public double getAverageFrequencyOfPrefix(String prefix) {
+		return (0.0);
+	}
+
+	public char predictNextLetter(String prefix) {
+		return 'a';
+	}
 
 }
