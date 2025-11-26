@@ -1,4 +1,4 @@
-package alphabet;
+package project;
 public class CompressedTrieNode {
     private RobinHoodHashing edgeTable; 
     public boolean isEndOfWord; 
