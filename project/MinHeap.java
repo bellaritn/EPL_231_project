@@ -6,7 +6,7 @@ public class MinHeap {
     private int maxsize;
 
     public MinHeap(int n) {
-        this.contents = new Edge[n + 1];
+        this.contents = new Edge[n + 1];  // 1-based indexing
         this.size = 0;
         this.maxsize = n;
     }
@@ -30,44 +30,57 @@ public class MinHeap {
         return contents[1];
     }
 
-    public void insert(Edge edge) throws ArrayIndexOutOfBoundsException {
-        if (isFull()) {
-            throw new ArrayIndexOutOfBoundsException("heap is full");
-        } else {
-            size++;
-            contents[size] = edge;
-            PercolateUp(size);
-        }
+    // Βοηθητικό: ποια είναι η "σημαντικότητα" ενός edge;
+    // Χρησιμοποιούμε το importance του παιδιού node.
+    private int importanceOf(Edge e) {
+        if (e == null || e.child == null) return 0;
+        return e.child.importance;
     }
 
-    public void PercolateUp(int index) {
+    public void insert(Edge edge) throws ArrayIndexOutOfBoundsException {
+        if (edge == null) return;
 
+        if (isFull()) {
+            throw new ArrayIndexOutOfBoundsException("heap is full");
+        }
+        size++;
+        contents[size] = edge;
+        percolateUp(size);
+    }
+
+    private void percolateUp(int index) {
         int parent = index / 2;
         Edge temp = contents[index];
 
-        while (parent > 0 && this.contents[parent].importance > temp.importance) {
-            this.contents[index] = this.contents[parent];
+        while (parent > 0 &&
+               importanceOf(contents[parent]) > importanceOf(temp)) {
+
+            contents[index] = contents[parent];
             index = parent;
             parent = parent / 2;
         }
 
-        this.contents[index] = temp;
-
+        contents[index] = temp;
     }
 
-    public void PercolateDown(int index) {
+    private void percolateDown(int index) {
         int child = index * 2;
         Edge temp = contents[index];
 
         while (child <= size) {
-            if (child < size && contents[child + 1].importance < contents[child].importance)
+            // βρες το παιδί με τη μικρότερη importance
+            if (child < size &&
+                importanceOf(contents[child + 1]) < importanceOf(contents[child])) {
                 child++;
-            if (temp.importance > contents[child].importance) {
+            }
+
+            if (importanceOf(temp) > importanceOf(contents[child])) {
                 contents[index] = contents[child];
                 index = child;
                 child = child * 2;
-            } else
+            } else {
                 break;
+            }
         }
         contents[index] = temp;
     }
@@ -80,11 +93,13 @@ public class MinHeap {
         Edge min = contents[1];
         contents[1] = contents[size];
         size--;
-        PercolateDown(1);
+        if (!isEmpty()) {
+            percolateDown(1);
+        }
         return min;
     }
 
-    //ascending order
+    // επιστρέφει τα στοιχεία σε αύξουσα σειρά importance
     public Edge[] heapSort() {
         Edge[] sorted = new Edge[size];
         MinHeap tempHeap = copy();

@@ -117,13 +117,37 @@ public class CompressedTrie {
 		return false;
 	}
 
-	public void addImportance(String word) {
-		if (!searchTrie(word)) {
-			return;
-		}
-		return addImportanceHelper(word, root);
+			public void addimportance(String word) {
+				addimportanceHelper(word, root);
+				
 
-	}
+			}
+			public void  addimportanceHelper(String word, CompressedTrieNode node) {
+				// we reach endofword
+				if (word == null || word.isEmpty()) {
+					if(node.isEndOfWord) {
+						  node.importance++;   
+						
+				}
+					return;
+				}
+				
+
+				Edge edge = node.getEdgeByFirstChar(word.charAt(0));
+				if (edge == null) {//word dosent exits in trie
+				return;
+				}
+
+				String label = edge.label;
+
+				if (word.startsWith(label)) {
+				String next = word.substring(label.length());
+				addimportanceHelper(next,edge.child);
+				}else {
+					return;
+					}//word dosent exist
+				}
+	
 
 	public void topKFrequentWordsWithPrefix(String prefix, int amount) {
 		CompressedTrieNode pref =FindPrefix(prefix,root);
