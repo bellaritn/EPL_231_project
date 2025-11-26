@@ -1,19 +1,18 @@
-package project;
-
+package alphabet;
 public class CompressedTrieNode {
-	private SinglyLinkedList edgeList; // λίστα από ακμές/παιδιά
-	public boolean isEndOfWord; // true αν εδώ τελειώνει λέξη
+    private RobinHoodHashing edgeTable; 
+    public boolean isEndOfWord; 
 
-	public CompressedTrieNode() {
-		edgeList = new SinglyLinkedList();
-		isEndOfWord = false;
-	}
+    public CompressedTrieNode() {
+        edgeTable = new RobinHoodHashing();
+        isEndOfWord = false;
+    }
 
-	public void insertEdge(Edge edge) {
-		edgeList.insert(edge);
-	}
+    public void insertEdge(Edge edge) {
+        edgeTable.insert(edge);
+    }
 
-	public Edge getEdgeByFirstChar(char c) {
-		return edgeList.getEdge(c);
-	}
+    public Edge getEdgeByFirstChar(char c) {
+        return edgeTable.getEdge(c);
+    }
 }
