@@ -146,7 +146,19 @@ public class CompressedTrie {
 	}
 
 	public void topKFrequentWordsWithPrefix(String prefix, int amount) {
-		CompressedTrieNode prefixNode = FindPrefix(prefix, root);
+		CompressedTrieNode prefixNode;
+
+		if(prefix.equals("")){
+			System.out.println("Empty prefix!");
+			return;
+		}
+
+		if (prefix == null || prefix.isEmpty()) {
+			prefixNode = root;
+		} else {
+			prefixNode = FindPrefix(prefix, root);
+		}
+
 		if (prefixNode == null) {
 			System.out.println("There is no such prefix");
 			return;
@@ -168,13 +180,13 @@ public class CompressedTrie {
 			System.out
 					.println("The top " + sorted.length + " most frequent words starting with \"" + prefix + "\"");
 			for (int i = sorted.length - 1; i >= 0; i--) {
-				System.out.println(sorted[i].toString() + " : " + sorted[i].child.importance);
+				System.out.println(sorted[i].toString());
 			}
 			return;
 		}
 		System.out.println("The top " + amount + " most frequent words starting with \"" + prefix + "\"");
 		for (int i = amount - 1; i >= 0; i--) {
-			System.out.println(sorted[i].toString() + " : " + sorted[i].child.importance);
+			System.out.println(sorted[i].toString());
 		}
 	}
 
@@ -197,7 +209,13 @@ public class CompressedTrie {
 			for (int i = 0; i < postfixes.capacity; i++) {
 				Edge edge = postfixes.table[i];
 				if (edge != null && edge.occupied && edge.child != null) {
-					collectWords(edge.child, prefix + edge.label, hSize, heap);
+
+					if (prefix.isEmpty()) {
+						collectWords(edge.child, edge.label, hSize, heap);
+					} else {
+						collectWords(edge.child, prefix + edge.label, hSize, heap);
+					}
+
 				}
 			}
 		}
@@ -214,13 +232,12 @@ public class CompressedTrie {
 		}
 
 		String label = edge.label;
+
 		if (prefix.startsWith(label)) {
 			String next = prefix.substring(label.length());
 			return FindPrefix(next, edge.child);
 		} else if (label.startsWith(prefix)) {
-			if (label.equals(prefix)) {
-				return node;
-			}
+			return edge.child;
 		}
 		return null;
 	}
