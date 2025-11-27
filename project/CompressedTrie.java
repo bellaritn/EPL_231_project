@@ -1,4 +1,4 @@
-package alphabet;
+package project;
 public class CompressedTrie {
 	CompressedTrieNode root; // Η ρίζα του δέντρου
 

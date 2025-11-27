@@ -70,7 +70,7 @@ public class Menu {
 
     }
 
-    }
+    
 
     private static String getPrefix() {
         Scanner scan = new Scanner(System.in);
