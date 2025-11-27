@@ -115,5 +115,22 @@ public class RobinHoodHashing {
 		}
 		return null;
 	}
+		public Edge[] getAllEdges() {
+	    int c = 0;
+	    for (int i = 0; i < capacity; i++) {
+	        Edge e = table[i];
+	        if (e != null && e.occupied) c++;
+	    }
+	    Edge[] array = new Edge[c];
+	    int idx = 0;
+	    for (int i = 0; i < capacity; i++) {
+	        Edge e = table[i];
+	        if (e != null && e.occupied) {
+	            array[idx++] = e;
+	        }
+	    }
+	    return array;
+	}
+
 
 }

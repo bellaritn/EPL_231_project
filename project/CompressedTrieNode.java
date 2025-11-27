@@ -1,6 +1,6 @@
 package project;
 public class CompressedTrieNode {
-    public RobinHoodHashing edgeTable; 
+    private RobinHoodHashing edgeTable; 
     public boolean isEndOfWord; 
     public int importance;
 
@@ -17,6 +17,10 @@ public class CompressedTrieNode {
     public Edge getEdgeByFirstChar(char c) {
         return edgeTable.getEdge(c);
     }
+       public Edge[] getAllEdges() {
+        return edgeTable.getAllEdges();
+    }
+
 
 
 }
