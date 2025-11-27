@@ -30,8 +30,7 @@ public class MinHeap {
         return contents[1];
     }
 
-    // Βοηθητικό: ποια είναι η "σημαντικότητα" ενός edge;
-    // Χρησιμοποιούμε το importance του παιδιού node.
+    
     private int importanceOf(Edge e) {
         if (e == null || e.child == null) return 0;
         return e.child.importance;
@@ -99,7 +98,6 @@ public class MinHeap {
         return min;
     }
 
-    // επιστρέφει τα στοιχεία σε αύξουσα σειρά importance
     public Edge[] heapSort() {
         Edge[] sorted = new Edge[size];
         MinHeap tempHeap = copy();
