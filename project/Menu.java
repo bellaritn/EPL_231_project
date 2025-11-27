@@ -1,4 +1,4 @@
-package project;
+package alphabet;
 
 import java.util.Scanner;
 
@@ -14,8 +14,7 @@ public class Menu {
         System.out.println("Succesfully updated inportance");
     }
 
-    public static void userInteraction(CompressedTrie trie) {
-        Scanner scan = new Scanner(System.in);
+    public static void userInteraction(CompressedTrie trie,Scanner scan) {
         System.out.println("Please select the operation you would like:");
         System.out.println("  1. The K most frequent words with chosen prefix.");
         System.out.println("  2. The average frequency of chosen prefix.");
@@ -29,11 +28,11 @@ public class Menu {
         } catch (NumberFormatException e) {
             System.out.println("Make sure to choose the number of the operation you would like!!");
             System.out.println(input + " is not a valid integer");
-            userInteraction(trie);
+            userInteraction(trie,scan);
             return;
         }
 
-        String prefix = getPrefix();
+        String prefix = getPrefix(scan);
         switch (option) {
             case 1:
                 int k;
@@ -48,23 +47,23 @@ public class Menu {
                     }
                 }
                 trie.topKFrequentWordsWithPrefix(prefix, k);
-                userInteraction(trie);
+                userInteraction(trie,scan);
                 break;
             case 2:
                 trie.getAverageFrequencyOfPrefix(prefix);
-                userInteraction(trie);
+                userInteraction(trie,scan);
                 break;
             case 3:
                 trie.predictNextLetter(prefix);
-                userInteraction(trie);
+                userInteraction(trie,scan);
                 break;
+        
             case 4:
-                scan.close();
                 return;
             default:
                 System.out.println("The number you have choen does not correspond to any current options");
                 System.out.println("Make sure to choose the number of the operation you would like!!");
-                userInteraction(trie);
+                userInteraction(trie,scan);
                 break;
         }
 
@@ -72,8 +71,7 @@ public class Menu {
 
     
 
-    private static String getPrefix() {
-        Scanner scan = new Scanner(System.in);
+    private static String getPrefix(Scanner scan) {
         System.out.println("Give the prefix you would like to examine: ");
         String prefix = scan.next();
         prefix = prefix.toLowerCase();
@@ -95,12 +93,13 @@ public class Menu {
                 }
             }
         }
-        scan.close();
         return prefix;
     }
 
     public static void main(String[] args) {
-        if (args.length != 2) {
+        Scanner scan = new Scanner(System.in);
+
+       if (args.length != 2) {
             System.out.println("Incorrect command line arguments format!");
             System.out.println("Correct format: java Menu addWords.txt countFrequency.txt");
             System.exit(-1);
@@ -122,8 +121,9 @@ public class Menu {
 
         System.out.println();
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
-        userInteraction(trie);
+        userInteraction(trie,scan);
 
         System.out.println("The program has ended!");
+        scan.close();
     }
 }
