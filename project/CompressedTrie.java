@@ -234,7 +234,7 @@ public class CompressedTrie {
 		String label = edge.label;
 
 		if (prefix.startsWith(label)) {
-			String next = prefix.substring(label.length());
+			String next= prefix.substring(label.length());
 			return FindPrefix(next, edge.child);
 		} else if (label.startsWith(prefix)) {
 			return edge.child;
