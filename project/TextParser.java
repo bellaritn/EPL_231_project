@@ -54,9 +54,7 @@ public class TextParser {
                 for (String word : words) {
                     word = word.trim().toLowerCase();
                     if (trie.searchTrie(word)) {
-                        // add method
-                        // we need to add to compressedTrie a method that increases innportance
-                        // ex. trie.increaseImportance(word);
+                        trie.addimportance(word);
                     }
                 }
             }

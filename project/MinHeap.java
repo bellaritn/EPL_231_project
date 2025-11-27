@@ -105,6 +105,7 @@ public class MinHeap {
         for (int i = 0; i < sorted.length; i++) {
             sorted[i] = tempHeap.removeMin();
         }
+        
         return sorted;
     }
 
