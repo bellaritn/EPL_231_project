@@ -156,7 +156,7 @@ public class MainCompTrie {
 	}
 
 	private static void testSearch(CompressedTrie trie, String word, boolean expected, String description) {
-		boolean result = trie.search(word);
+		boolean result = trie.searchTrie(word);
 		String status = (result == expected) ? "PASS" : "FAIL";
 		System.out.printf("[%s] %s - Search '%s': expected %s, got %s%n", status, description, word, expected, result);
 	}

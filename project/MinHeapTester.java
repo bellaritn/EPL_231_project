@@ -32,11 +32,11 @@ public class MinHeapTester {
 
         // Let's manually test search
         System.out.println("\n=== SEARCH TESTS ===");
-        System.out.println("search('apple'): " + trie.search("apple"));
-        System.out.println("search('apply'): " + trie.search("apply"));
-        System.out.println("search('band'): " + trie.search("band"));
-        System.out.println("search('banana'): " + trie.search("banana"));
-        System.out.println("search('dog'): " + trie.search("dog"));
+        System.out.println("search('apple'): " + trie.searchTrie("apple"));
+        System.out.println("search('apply'): " + trie.searchTrie("apply"));
+        System.out.println("search('band'): " + trie.searchTrie("band"));
+        System.out.println("search('banana'): " + trie.searchTrie("banana"));
+        System.out.println("search('dog'): " + trie.searchTrie("dog"));
 
         // Now create a MinHeap to test sorting by importance
         System.out.println("\n=== HEAP TEST ===");

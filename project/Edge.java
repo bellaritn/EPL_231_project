@@ -12,6 +12,10 @@ public class Edge {
 		occupied=true;
 
 	}
+
+	public String toString(){
+		return label;
+	}
 }
 
 

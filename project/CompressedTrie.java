@@ -1,7 +1,5 @@
 package project;
 
-import project.CompressedTrieNode;
-
 public class CompressedTrie {
 	CompressedTrieNode root; // Η ρίζα του δέντρου
 
@@ -163,17 +161,20 @@ public class CompressedTrie {
 		}
 
 		Edge sorted[] = children.heapSort();
+
 		if (!children.isFull()) {
-			for (int i = 0; i < sorted.length; i++) {
-				System.out.println("there are only " + sorted.length + "words starting with \"" + prefix + "\"");
-				System.out
-						.println("The top " + sorted.length + " most frequent words starting with \"" + prefix + "\"");
-				System.out.println(sorted[i].toString());
+
+			System.out.println("there are only " + sorted.length + " words starting with \"" + prefix + "\"");
+			System.out
+					.println("The top " + sorted.length + " most frequent words starting with \"" + prefix + "\"");
+			for (int i = sorted.length - 1; i >= 0; i--) {
+				System.out.println(sorted[i].toString() + " : " + sorted[i].child.importance);
 			}
+			return;
 		}
-		for (int i = 0; i < amount; i++) {
-			System.out.println("The top " + amount + " most frequent words starting with \"" + prefix + "\"");
-			System.out.println(sorted[i].toString());
+		System.out.println("The top " + amount + " most frequent words starting with \"" + prefix + "\"");
+		for (int i = amount - 1; i >= 0; i--) {
+			System.out.println(sorted[i].toString() + " : " + sorted[i].child.importance);
 		}
 	}
 
@@ -200,8 +201,6 @@ public class CompressedTrie {
 				}
 			}
 		}
-	}
-
 	}
 
 	private CompressedTrieNode FindPrefix(String prefix, CompressedTrieNode node) {
@@ -234,4 +233,7 @@ public class CompressedTrie {
 		return 'a';
 	}
 
+	public static void main(String[] args) {
+
+	}
 }
