@@ -1,11 +1,34 @@
 package project;
 
+/**
+ * Edge class representing an edge in the compressed trie.
+ * Each edge has a label and points to a child CompressedTrieNode.
+ * 
+ * @author Your Name
+ * @version 1.0
+ */
 public class Edge {
-	public String label; // Η συμβολοσειρά της ακμής
-	public CompressedTrieNode child; // Ο κόμβος παιδί
+	/**
+	 * Label of the edge.
+	 */
+	public String label;
+
+	/**
+	 * Child node that this edge points to.
+	 */
+	public CompressedTrieNode child;
+
+	/**
+	 * Indicates whether this edge is occupied.
+	 */
 	public boolean occupied;
 
-	// com
+	/**
+	 * Constructor for Edge.
+	 * 
+	 * @param label the label of the edge
+	 * @param child the child CompressedTrieNode this edge points to
+	 */
 	public Edge(String label, CompressedTrieNode child) {
 		this.label = (label == null) ? "" : label;
 		this.child = child;
@@ -13,6 +36,11 @@ public class Edge {
 
 	}
 
+	/**
+	 * Returns a string representation of the edge.
+	 * 
+	 * @return a string in the format "label : importance"
+	 */
 	public String toString() {
 		if (child != null) {
 			return label + " : " + child.importance;

@@ -1,11 +1,41 @@
 package project;
 
+/**
+ * Implementation of Robin Hood Hashing for storing edges in a compressed trie.
+ * This class provides methods for inserting and searching edges using the Robin
+ * Hood
+ * hashing technique to minimize probe lengths.
+ * 
+ * @version 1.0
+ * @author Your Name
+ */
 public class RobinHoodHashing {
+	/**
+	 * The Edge class represents an edge in the compressed trie.
+	 * It contains a label, a reference to the child node, and an occupied flag.
+	 */
 	Edge table[];
+
+	/**
+	 * The Edge class represents an edge in the compressed trie.
+	 * It contains a label, a reference to the child node, and an occupied flag.
+	 */
 	int capacity;
+
+	/**
+	 * The Edge class represents an edge in the compressed trie.
+	 * It contains a label, a reference to the child node, and an occupied flag.
+	 */
 	int size;
+
+	/**
+	 * maxProbeLength keeps track of the maximum probe length in the hash table.
+	 */
 	int maxProbeLength;
 
+	/**
+	 * Constructor to initialize the RobinHoodHashing with default capacity.
+	 */
 	public RobinHoodHashing() {
 		this.capacity = 3;
 		this.size = 0;
@@ -14,6 +44,12 @@ public class RobinHoodHashing {
 
 	}
 
+	/**
+	 * Hashes the given label to produce an index in the hash table.
+	 * 
+	 * @param label The label to be hashed.
+	 * @return The computed hash index.
+	 */
 	private int hash(String label) {
 		int sum = 0;
 		for (int i = 0; i < label.length(); i++) {
@@ -23,6 +59,11 @@ public class RobinHoodHashing {
 		return sum % capacity;
 	}
 
+	/**
+	 * Inserts an edge into the hash table using Robin Hood hashing.
+	 * 
+	 * @param e The edge to be inserted.
+	 */
 	public void insert(Edge e) {
 		if (e == null || e.label == null)
 			return;
@@ -59,6 +100,12 @@ public class RobinHoodHashing {
 
 	}
 
+	/**
+	 * Searches for an edge with the given label in the hash table.
+	 * 
+	 * @param label The label of the edge to search for.
+	 * @return The edge if found, otherwise null.
+	 */
 	public Edge search(String label) {
 		if (label == null)
 			return null;
@@ -78,6 +125,10 @@ public class RobinHoodHashing {
 
 	}
 
+	/**
+	 * Rehashes the hash table to a larger capacity and reinserts all existing
+	 * edges.
+	 */
 	private void rehash() {
 		int newCapacity;
 		if (capacity == 3)
@@ -106,6 +157,12 @@ public class RobinHoodHashing {
 
 	}
 
+	/**
+	 * Retrieves the edge that starts with the given character.
+	 * 
+	 * @param c The starting character of the edge label.
+	 * @return The edge if found, otherwise null.
+	 */
 	public Edge getEdge(char c) {
 		for (int i = 0; i < capacity; i++) {
 			Edge e = table[i];
@@ -115,22 +172,23 @@ public class RobinHoodHashing {
 		}
 		return null;
 	}
-		public Edge[] getAllEdges() {
-	    int c = 0;
-	    for (int i = 0; i < capacity; i++) {
-	        Edge e = table[i];
-	        if (e != null && e.occupied) c++;
-	    }
-	    Edge[] array = new Edge[c];
-	    int idx = 0;
-	    for (int i = 0; i < capacity; i++) {
-	        Edge e = table[i];
-	        if (e != null && e.occupied) {
-	            array[idx++] = e;
-	        }
-	    }
-	    return array;
-	}
 
+	public Edge[] getAllEdges() {
+		int c = 0;
+		for (int i = 0; i < capacity; i++) {
+			Edge e = table[i];
+			if (e != null && e.occupied)
+				c++;
+		}
+		Edge[] array = new Edge[c];
+		int idx = 0;
+		for (int i = 0; i < capacity; i++) {
+			Edge e = table[i];
+			if (e != null && e.occupied) {
+				array[idx++] = e;
+			}
+		}
+		return array;
+	}
 
 }

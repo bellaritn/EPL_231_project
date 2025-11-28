@@ -1,16 +1,42 @@
 package project;
 
-public class CompressedTrie {
-	CompressedTrieNode root; // Η ρίζα του δέντρου
+/**
+ * Compressed Trie data structure implementation.
+ * Handles insertion, searching, importance tracking,
+ * and various prefix-based operations.
+ * 
+ * @author Your Name
+ * @version 1.0
+ */
 
+public class CompressedTrie {
+	/**
+	 * Root node of the Compressed Trie.
+	 */
+	CompressedTrieNode root; 
+
+	/**
+	 * Constructor to initialize the Compressed Trie.
+	 */
 	public CompressedTrie() {
 		root = new CompressedTrieNode();
 	}
 
+	/**
+	 * Inserts a word into the Compressed Trie recursively.
+	 * 
+	 * @param word The word to be inserted.
+	 */
 	public void insert(String word) {
 		insertHelper(word, root);
 	}
 
+	/**
+	 * Helper method for inserting a word into the Compressed Trie.
+	 * 
+	 * @param word The word to be inserted.
+	 * @param node The current node in the Trie.
+	 */
 	private void insertHelper(String word, CompressedTrieNode node) {
 		// if word is empty
 		if (word.isEmpty()) {
@@ -87,10 +113,23 @@ public class CompressedTrie {
 		node.insertEdge(new Edge(word, newChild));
 	}
 
+	/**
+	 * Searches for a word in the Compressed Trie.
+	 * 
+	 * @param word The word to be searched.
+	 * @return True if the word exists in the Trie, false otherwise.
+	 */
 	public boolean searchTrie(String word) {
 		return searchTrieHelper(word, root);
 	}
 
+	/**
+	 * Helper method for searching a word in the Compressed Trie.
+	 * 
+	 * @param word The word to be searched.
+	 * @param node The current node in the Trie.
+	 * @return True if the word exists in the Trie, false otherwise.
+	 */
 	private boolean searchTrieHelper(String word, CompressedTrieNode node) {
 		// base case
 		if (word == null || word.isEmpty()) {
@@ -117,12 +156,22 @@ public class CompressedTrie {
 
 	}
 
+	/**
+	 * Increases the importance of a word in the Compressed Trie.
+	 * 
+	 * @param word The word whose importance is to be increased.
+	 */
 	public void addimportance(String word) {
 		addimportanceHelper(word, root);
-
 	}
 
-	public void addimportanceHelper(String word, CompressedTrieNode node) {
+	/**
+	 * Helper method for increasing the importance of a word in the Compressed Trie.
+	 * 
+	 * @param word The word whose importance is to be increased.
+	 * @param node The current node in the Trie.
+	 */
+	private void addimportanceHelper(String word, CompressedTrieNode node) {
 		// we reach endofword
 		if (word == null || word.isEmpty()) {
 			if (node.isEndOfWord) {
@@ -147,6 +196,14 @@ public class CompressedTrie {
 		} // word dosent exist
 	}
 
+	/**
+	 * Collects words starting from a given node and stores them in a MinHeap.
+	 * 
+	 * @param startPoint The starting node for collection.
+	 * @param prefix The prefix accumulated so far.
+	 * @param hSize The size of the MinHeap.
+	 * @param heap The MinHeap to store collected words.
+	 */
 	private void collectWords(CompressedTrieNode startPoint, String prefix, int hSize, MinHeap heap) {
 		if (startPoint.isEndOfWord) {
 			Edge newWord = new Edge(prefix, startPoint);
@@ -178,6 +235,12 @@ public class CompressedTrie {
 
 	}
 
+	/**
+	 * Finds and prints the top K frequent words with a given prefix.
+	 * 
+	 * @param prefix The prefix to search for.
+	 * @param amount The number of top frequent words to retrieve.
+	 */
 	public void topKFrequentWordsWithPrefix(String prefix, int amount) {
 		CompressedTrieNode prefixNode;
 
@@ -223,6 +286,12 @@ public class CompressedTrie {
 		}
 	}
 
+	/**
+	 * Collects the sum of importance and count of words from a given node.
+	 * 
+	 * @param node The starting node for collection.
+	 * @param sumCount An array where sumCount[0] is the sum of importance and sumCount[1] is the count of words.
+	 */
 	private void collectSumAndCount(CompressedTrieNode node, int[] sumCount) {
 		if (node.isEndOfWord) {
 			sumCount[0] += node.importance;
@@ -241,6 +310,13 @@ public class CompressedTrie {
 		}
 	}
 
+	/**
+	 * Finds the node corresponding to a given prefix in the Compressed Trie.
+	 * 
+	 * @param prefix The prefix to search for.
+	 * @param node The current node in the Trie.
+	 * @return The node corresponding to the prefix, or null if not found.
+	 */
 	private CompressedTrieNode FindPrefix(String prefix, CompressedTrieNode node) {
 		if (prefix == null || prefix.isEmpty()) {
 			return node;
@@ -262,6 +338,12 @@ public class CompressedTrie {
 		return null;
 	}
 
+	/**
+	 * Calculates the average frequency of words with a given prefix.
+	 * 
+	 * @param prefix The prefix to search for.
+	 * @return The average frequency of words with the given prefix.
+	 */
 	public double getAverageFrequencyOfPrefix(String prefix) {
 		if (prefix == null)
 			return 0.0;
@@ -281,6 +363,12 @@ public class CompressedTrie {
 		return (double) sumCount[0] / sumCount[1];
 	}
 
+	/**
+	 * Predicts the next letter based on the given prefix.
+	 * 
+	 * @param prefix The prefix to base the prediction on.
+	 * @return	 The predicted next letter, or '\0' if no prediction can be made.
+	 */
 	public char predictNextLetter(String prefix) {
 		if (prefix == null) {
 			return '\0';

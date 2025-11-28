@@ -1,20 +1,43 @@
-package alphabet;
+package project;
 
+/**
+ * Menu class to handle user interaction and file parsing for the Compressed Trie.
+ * It provides options to find the K most frequent words with a given prefix,
+ * calculate the average frequency of a prefix, and predict the next letter in a sequence.
+ * 
+ * @version 1.0
+ * @author Your Name
+ */
 import java.util.Scanner;
 
 public class Menu {
 
-    public static void parseFiles(String file1, String file2, CompressedTrie trie) {
+    /**
+     * Parses the input files to load words and their importance into the trie.
+     * 
+     * @param file1 The file containing words to be added to the trie.
+     * @param file2 The file containing importance values for the words.
+     * @param trie  The CompressedTrie instance to populate.
+     */
+    private static void parseFiles(String file1, String file2, CompressedTrie trie) {
         TextParser tp = new TextParser(trie);
 
+        System.out.println("\nLoading words from: " + file1);
         tp.loadDictionary(file1, 'a');
         System.out.println("Succesfully loaded words");
 
+        System.out.println("\n4Loading importance from: " + file2);
         tp.loadDictionary(file2, 'i');
         System.out.println("Succesfully updated inportance");
     }
 
-    public static void userInteraction(CompressedTrie trie,Scanner scan) {
+    /**
+     * Handles user interaction for selecting operations on the Compressed Trie.
+     * 
+     * @param trie The CompressedTrie instance to operate on.
+     * @param scan The Scanner instance for user input.
+     */
+    private static void userInteraction(CompressedTrie trie, Scanner scan) {
         System.out.println("Please select the operation you would like:");
         System.out.println("  1. The K most frequent words with chosen prefix.");
         System.out.println("  2. The average frequency of chosen prefix.");
@@ -28,14 +51,15 @@ public class Menu {
         } catch (NumberFormatException e) {
             System.out.println("Make sure to choose the number of the operation you would like!!");
             System.out.println(input + " is not a valid integer");
-            userInteraction(trie,scan);
+            userInteraction(trie, scan);
             return;
         }
 
-        String prefix = getPrefix(scan);
+        String prefix;
         switch (option) {
             case 1:
                 int k;
+                prefix = getPrefix(scan);
                 while (true) {
                     System.out.println("Please give the number of words you would like: ");
                     input = scan.next();
@@ -47,30 +71,38 @@ public class Menu {
                     }
                 }
                 trie.topKFrequentWordsWithPrefix(prefix, k);
-                userInteraction(trie,scan);
+                userInteraction(trie, scan);
                 break;
             case 2:
-                trie.getAverageFrequencyOfPrefix(prefix);
-                userInteraction(trie,scan);
+                prefix = getPrefix(scan);
+                double frequency = trie.getAverageFrequencyOfPrefix(prefix);
+                System.out.println("The avarage frequency of the prefix: " + prefix + " is " + frequency);
+                userInteraction(trie, scan);
                 break;
             case 3:
-                trie.predictNextLetter(prefix);
-                userInteraction(trie,scan);
+                prefix = getPrefix(scan);
+                char next = trie.predictNextLetter(prefix);
+                System.out.println("The most likely character to follow " + prefix + " is " + next);
+                userInteraction(trie, scan);
                 break;
-        
+
             case 4:
                 return;
             default:
                 System.out.println("The number you have choen does not correspond to any current options");
                 System.out.println("Make sure to choose the number of the operation you would like!!");
-                userInteraction(trie,scan);
+                userInteraction(trie, scan);
                 break;
         }
 
     }
 
-    
-
+    /**
+     * Gets a valid prefix from the user.
+     * 
+     * @param scan The Scanner instance for user input.
+     * @return A valid prefix string.
+     */
     private static String getPrefix(Scanner scan) {
         System.out.println("Give the prefix you would like to examine: ");
         String prefix = scan.next();
@@ -96,10 +128,15 @@ public class Menu {
         return prefix;
     }
 
+    /**
+     * The main method to run the Menu program.
+     * 
+     * @param args Command line arguments: addWords.txt countFrequency.txt
+     */
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
-       if (args.length != 2) {
+        if (args.length != 2) {
             System.out.println("Incorrect command line arguments format!");
             System.out.println("Correct format: java Menu addWords.txt countFrequency.txt");
             System.exit(-1);
@@ -121,7 +158,7 @@ public class Menu {
 
         System.out.println();
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
-        userInteraction(trie,scan);
+        userInteraction(trie, scan);
 
         System.out.println("The program has ended!");
         scan.close();
