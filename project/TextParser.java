@@ -1,4 +1,5 @@
 package project;
+
 /**
  * This class is responsible for parsing text files and loading data into the CompressedTrie.
  * It supports two main operations:
@@ -11,7 +12,6 @@ package project;
  * @author Your Name
  */
 
-
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -20,20 +20,20 @@ public class TextParser {
 
     /**
      * A regex pattern to clean non-alphanumeric characters from words.
-     * Used in the modifyImportance method to split lines into words.   
+     * Used in the modifyImportance method to split lines into words.
      */
-    private static final String CLEANSER = "[^a-zA-Z0-9]+" ;
+    private static final String CLEANSER = "[^a-zA-Z0-9]+";
 
     /**
      * The CompressedTrie instance where words will be added or modified.
      */
     private CompressedTrie trie;
 
-
     /**
      * Constructor to initialize the TextParser with a CompressedTrie instance.
      * 
-     * @param trie  The CompressedTrie instance to be used for adding words and modifying importance.
+     * @param trie The CompressedTrie instance to be used for adding words and
+     *             modifying importance.
      */
     public TextParser(CompressedTrie trie) {
         this.trie = trie;
@@ -42,8 +42,9 @@ public class TextParser {
     /**
      * Loads a dictionary from a specified file and performs the given operation.
      * 
-     * @param fileName The name of the file containing words to be processed.
-     * @param operation The operation to perform: 'a' for adding words, 'i' for modifying importance.
+     * @param fileName  The name of the file containing words to be processed.
+     * @param operation The operation to perform: 'a' for adding words, 'i' for
+     *                  modifying importance.
      */
     public void loadDictionary(String fileName, char operation) {
 
@@ -71,7 +72,14 @@ public class TextParser {
             String line;
             while ((line = br.readLine()) != null && line.length() != 0) {
                 line = line.trim().toLowerCase();
-                trie.insert(line);
+                boolean isValid = true;
+                for (int i = 0; i < line.length(); i++) {
+                    if (line.charAt(i) > 'z' || line.charAt(i) < 'a')
+                        isValid = false;
+                }
+                if (isValid) {
+                    trie.insert(line);
+                }
             }
 
         } catch (IOException e) {
@@ -80,9 +88,11 @@ public class TextParser {
     }
 
     /**
-     * Modifies the importance of words in the CompressedTrie based on the specified file.
+     * Modifies the importance of words in the CompressedTrie based on the specified
+     * file.
      * 
-     * @param fileName The name of the file containing words whose importance will be updated.
+     * @param fileName The name of the file containing words whose importance will
+     *                 be updated.
      */
     private void modifyImportance(String fileName) {
         String line;
@@ -104,5 +114,5 @@ public class TextParser {
             System.out.println("Error reading file.");
         }
     }
-    
+
 }

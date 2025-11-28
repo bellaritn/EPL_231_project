@@ -87,6 +87,25 @@ public class MinHeap {
     }
 
     /**
+     * Returns which edge should come fisrt (based on importance and alphabetically)
+     * 
+     * @param e1 The first edge.
+     * @param e2 The second edge.
+     * @return -1 if e1 should come before e2, 1 if e2 should come before e1 and 0
+     *         if they are the same in every way.
+     */
+    private int compare(Edge e1, Edge e2) {
+        int imp1 = importanceOf(e1);
+        int imp2 = importanceOf(e2);
+
+        if (imp1 != imp2) {
+            return Integer.compare(imp1, imp2);
+        }
+
+        return e2.label.compareTo(e1.label);
+    }
+
+    /**
      * Inserts an edge into the heap.
      * 
      * @param edge The edge to be inserted.
@@ -113,8 +132,7 @@ public class MinHeap {
         int parent = index / 2;
         Edge temp = contents[index];
 
-        while (parent > 0 &&
-                importanceOf(contents[parent]) > importanceOf(temp)) {
+        while (parent > 0 && compare(contents[parent], temp) > 0) {
 
             contents[index] = contents[parent];
             index = parent;
@@ -135,11 +153,13 @@ public class MinHeap {
 
         while (child <= size) {
             if (child < size &&
-                    importanceOf(contents[child + 1]) < importanceOf(contents[child])) {
+                    compare(contents[child + 1], contents[child]) < 0) {
                 child++;
             }
 
-            if (importanceOf(temp) > importanceOf(contents[child])) {
+            if (importanceOf(temp) > importanceOf(contents[child])
+                    || (importanceOf(contents[child]) > importanceOf(temp)
+                            && (contents[child].label.compareTo(temp.label) < 0))) {
                 contents[index] = contents[child];
                 index = child;
                 child = child * 2;
@@ -179,7 +199,7 @@ public class MinHeap {
         Edge[] sorted = new Edge[size];
         MinHeap tempHeap = copy();
 
-        for (int i = 0; i < sorted.length; i++) {
+        for (int i = sorted.length - 1; i >= 0; i--) {
             sorted[i] = tempHeap.removeMin();
         }
 

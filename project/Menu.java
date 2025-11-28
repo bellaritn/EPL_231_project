@@ -26,7 +26,7 @@ public class Menu {
         tp.loadDictionary(file1, 'a');
         System.out.println("Succesfully loaded words");
 
-        System.out.println("\n4Loading importance from: " + file2);
+        System.out.println("\nLoading importance from: " + file2);
         tp.loadDictionary(file2, 'i');
         System.out.println("Succesfully updated inportance");
     }
@@ -38,6 +38,8 @@ public class Menu {
      * @param scan The Scanner instance for user input.
      */
     private static void userInteraction(CompressedTrie trie, Scanner scan) {
+        System.out.println();
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         System.out.println("Please select the operation you would like:");
         System.out.println("  1. The K most frequent words with chosen prefix.");
         System.out.println("  2. The average frequency of chosen prefix.");
@@ -156,8 +158,7 @@ public class Menu {
 
         parseFiles(addWords, countFrequency, trie);
 
-        System.out.println();
-        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        
         userInteraction(trie, scan);
 
         System.out.println("The program has ended!");

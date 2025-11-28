@@ -13,7 +13,7 @@ public class CompressedTrie {
 	/**
 	 * Root node of the Compressed Trie.
 	 */
-	CompressedTrieNode root; 
+	CompressedTrieNode root;
 
 	/**
 	 * Constructor to initialize the Compressed Trie.
@@ -200,9 +200,9 @@ public class CompressedTrie {
 	 * Collects words starting from a given node and stores them in a MinHeap.
 	 * 
 	 * @param startPoint The starting node for collection.
-	 * @param prefix The prefix accumulated so far.
-	 * @param hSize The size of the MinHeap.
-	 * @param heap The MinHeap to store collected words.
+	 * @param prefix     The prefix accumulated so far.
+	 * @param hSize      The size of the MinHeap.
+	 * @param heap       The MinHeap to store collected words.
 	 */
 	private void collectWords(CompressedTrieNode startPoint, String prefix, int hSize, MinHeap heap) {
 		if (startPoint.isEndOfWord) {
@@ -275,13 +275,14 @@ public class CompressedTrie {
 			System.out.println("there are only " + sorted.length + " words starting with \"" + prefix + "\"");
 			System.out
 					.println("The top " + sorted.length + " most frequent words starting with \"" + prefix + "\"");
-			for (int i = sorted.length - 1; i >= 0; i--) {
+			for (int i = 0; i < sorted.length; i++) {
 				System.out.println(sorted[i].toString());
 			}
+
 			return;
 		}
 		System.out.println("The top " + amount + " most frequent words starting with \"" + prefix + "\"");
-		for (int i = amount - 1; i >= 0; i--) {
+		for (int i = 0; i < amount; i++) {
 			System.out.println(sorted[i].toString());
 		}
 	}
@@ -289,8 +290,9 @@ public class CompressedTrie {
 	/**
 	 * Collects the sum of importance and count of words from a given node.
 	 * 
-	 * @param node The starting node for collection.
-	 * @param sumCount An array where sumCount[0] is the sum of importance and sumCount[1] is the count of words.
+	 * @param node     The starting node for collection.
+	 * @param sumCount An array where sumCount[0] is the sum of importance and
+	 *                 sumCount[1] is the count of words.
 	 */
 	private void collectSumAndCount(CompressedTrieNode node, int[] sumCount) {
 		if (node.isEndOfWord) {
@@ -314,7 +316,7 @@ public class CompressedTrie {
 	 * Finds the node corresponding to a given prefix in the Compressed Trie.
 	 * 
 	 * @param prefix The prefix to search for.
-	 * @param node The current node in the Trie.
+	 * @param node   The current node in the Trie.
 	 * @return The node corresponding to the prefix, or null if not found.
 	 */
 	private CompressedTrieNode FindPrefix(String prefix, CompressedTrieNode node) {
@@ -367,7 +369,7 @@ public class CompressedTrie {
 	 * Predicts the next letter based on the given prefix.
 	 * 
 	 * @param prefix The prefix to base the prediction on.
-	 * @return	 The predicted next letter, or '\0' if no prediction can be made.
+	 * @return The predicted next letter, or '\0' if no prediction can be made.
 	 */
 	public char predictNextLetter(String prefix) {
 		if (prefix == null) {
