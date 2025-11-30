@@ -1,11 +1,18 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644.ID1377659;
 
 /**
  * MinHeap class implementing a minimum heap data structure for Edge objects.
  * The heap is organized based on the importance value of the child nodes of the
  * edges.
  * 
- * @version 1.0
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou *
+ *  @version 1.0
  */
 public class MinHeap {
     /**
@@ -64,7 +71,7 @@ public class MinHeap {
     /**
      * Returns the minimum element (root) of the heap without removing it.
      * 
-     * @return
+     * @return the smallest edge in the heap or null if the heap is empty
      */
     public Edge getMin() {
         if (isEmpty()) {

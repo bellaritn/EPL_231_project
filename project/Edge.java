@@ -1,10 +1,17 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644.ID1377659;
 
 /**
  * Edge class representing an edge in the compressed trie.
  * Each edge has a label and points to a child CompressedTrieNode.
  * 
- * @version 1.0
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou *
+ *  @version 1.0
  */
 public class Edge {
 	/**

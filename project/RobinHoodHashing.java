@@ -1,4 +1,9 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644.ID1377659;
 
 /**
  * Implementation of Robin Hood Hashing for storing edges in a compressed trie.
@@ -7,7 +12,8 @@ package project;
  * hashing technique to minimize probe lengths.
  * 
  * @version 1.0
- */
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou */
 public class RobinHoodHashing {
 	/**
 	 * The Edge class represents an edge in the compressed trie.
@@ -171,7 +177,13 @@ public class RobinHoodHashing {
 		}
 		return null;
 	}
-
+	  /**
+     * Returns all currently stored  edges in the hash table
+     * as a dense array.
+     *
+     * @return an array containing all non-null, occupied edge entries
+     *         in the table
+     */
 	public Edge[] getAllEdges() {
 		int c = 0;
 		for (int i = 0; i < capacity; i++) {
