@@ -1,4 +1,9 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644;
 
 /**
  * CompressedTrieNode class representing a node in the compressed trie.
@@ -54,6 +59,11 @@ public class CompressedTrieNode {
         return edgeTable.getEdge(c);
     }
 
+    /**
+     * Returns all outgoing edges stored at this node.
+     *
+     * @return an array containing all occupied edges; never {@code null}
+     */
     public Edge[] getAllEdges() {
         return edgeTable.getAllEdges();
     }

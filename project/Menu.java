@@ -1,5 +1,12 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644;
 
+
+import java.util.Scanner;
 /**
  * Menu class to handle user interaction and file parsing for the Compressed Trie.
  * It provides options to find the K most frequent words with a given prefix,
@@ -8,8 +15,6 @@ package project;
  * @version 1.0
  * @author Your Name
  */
-import java.util.Scanner;
-
 public class Menu {
 
     /**

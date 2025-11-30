@@ -1,4 +1,9 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644;
 
 /**
  * Compressed Trie data structure implementation.

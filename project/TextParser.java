@@ -1,5 +1,14 @@
-package project;
+/**
+ * Package contains the implementation of the
+ * compressed trie, classic trie, Robin Hood hashing, and the
+ * text parsing and menu logic for the project.
+ */
+package ID1369644;
 
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 /**
  * This class is responsible for parsing text files and loading data into the CompressedTrie.
  * It supports two main operations:
@@ -12,9 +21,6 @@ package project;
  * @author Your Name
  */
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 
 public class TextParser {
 
