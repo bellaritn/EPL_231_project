@@ -1,4 +1,7 @@
-package project;
+package testers;
+
+import project.Edge;
+import project.RobinHoodHashing;
 
 public class RobinHoodTester {
 	    public static void main(String[] args) {

@@ -1,4 +1,9 @@
-package project;
+package testers;
+
+import project.CompressedTrie;
+import project.CompressedTrieNode;
+import project.Edge;
+import project.MinHeap;
 
 public class MinHeapTester {
     public static void main(String[] args) {

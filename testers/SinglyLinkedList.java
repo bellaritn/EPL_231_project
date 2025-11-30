@@ -1,4 +1,6 @@
-package project;
+package testers;
+
+import project.Edge;
 
 public class SinglyLinkedList {
 

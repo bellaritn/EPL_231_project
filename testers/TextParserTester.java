@@ -1,4 +1,4 @@
-package project;
+package testers;
 
 import java.io.File;
 import java.io.FileWriter;

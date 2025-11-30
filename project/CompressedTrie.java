@@ -5,7 +5,6 @@ package project;
  * Handles insertion, searching, importance tracking,
  * and various prefix-based operations.
  * 
- * @author Your Name
  * @version 1.0
  */
 

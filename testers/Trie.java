@@ -1,4 +1,4 @@
-package project;
+package testers;
 
 public class Trie {
 	public static final int alphabet_size = 26;

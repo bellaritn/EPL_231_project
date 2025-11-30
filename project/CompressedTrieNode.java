@@ -6,7 +6,6 @@ package project;
  * end of a word,
  * and an importance value.
  * 
- * @author Your Name
  * @version 1.0
  */
 

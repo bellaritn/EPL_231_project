@@ -7,7 +7,6 @@ package project;
  * hashing technique to minimize probe lengths.
  * 
  * @version 1.0
- * @author Your Name
  */
 public class RobinHoodHashing {
 	/**

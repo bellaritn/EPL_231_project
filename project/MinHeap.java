@@ -5,7 +5,6 @@ package project;
  * The heap is organized based on the importance value of the child nodes of the
  * edges.
  * 
- * @author Your Name
  * @version 1.0
  */
 public class MinHeap {

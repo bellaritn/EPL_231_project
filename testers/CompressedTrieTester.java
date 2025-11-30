@@ -1,5 +1,6 @@
-package project;
+package testers;
 
+import project.CompressedTrie;
 
 public class CompressedTrieTester {
     public static void main(String[] args) {

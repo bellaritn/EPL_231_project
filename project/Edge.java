@@ -4,7 +4,6 @@ package project;
  * Edge class representing an edge in the compressed trie.
  * Each edge has a label and points to a child CompressedTrieNode.
  * 
- * @author Your Name
  * @version 1.0
  */
 public class Edge {

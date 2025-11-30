@@ -9,7 +9,6 @@ package project;
  * and interacts with the CompressedTrie to insert words or update their importance.
  * 
  * @version 1.0
- * @author Your Name
  */
 
 import java.io.BufferedReader;

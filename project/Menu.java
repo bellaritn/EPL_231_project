@@ -6,7 +6,6 @@ package project;
  * calculate the average frequency of a prefix, and predict the next letter in a sequence.
  * 
  * @version 1.0
- * @author Your Name
  */
 import java.util.Scanner;
 
