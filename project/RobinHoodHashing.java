@@ -3,7 +3,7 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644;
+package ID1369644.ID1377659;
 
 /**
  * Implementation of Robin Hood Hashing for storing edges in a compressed trie.
@@ -12,8 +12,8 @@ package ID1369644;
  * hashing technique to minimize probe lengths.
  * 
  * @version 1.0
- * @author Your Name
- */
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou */
 public class RobinHoodHashing {
 	/**
 	 * The Edge class represents an edge in the compressed trie.

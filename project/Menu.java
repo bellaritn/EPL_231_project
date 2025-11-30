@@ -3,7 +3,7 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644;
+package ID1369644.ID1377659;
 
 
 import java.util.Scanner;
@@ -13,8 +13,8 @@ import java.util.Scanner;
  * calculate the average frequency of a prefix, and predict the next letter in a sequence.
  * 
  * @version 1.0
- * @author Your Name
- */
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou */
 public class Menu {
 
     /**

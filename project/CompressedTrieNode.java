@@ -3,7 +3,7 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644;
+package ID1369644.ID1377659;
 
 /**
  * CompressedTrieNode class representing a node in the compressed trie.
@@ -11,8 +11,9 @@ package ID1369644;
  * end of a word,
  * and an importance value.
  * 
- * @author Your Name
- * @version 1.0
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou *
+ *  @version 1.0
  */
 
 public class CompressedTrieNode {

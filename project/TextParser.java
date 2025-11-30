@@ -3,7 +3,7 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644;
+package ID1369644.ID1377659;
 
 
 import java.io.BufferedReader;
@@ -18,8 +18,8 @@ import java.io.IOException;
  * and interacts with the CompressedTrie to insert words or update their importance.
  * 
  * @version 1.0
- * @author Your Name
- */
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou */
 
 
 public class TextParser {

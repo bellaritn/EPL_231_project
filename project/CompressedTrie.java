@@ -3,15 +3,17 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644;
+package ID1369644.ID1377659;
+
 
 /**
  * Compressed Trie data structure implementation.
  * Handles insertion, searching, importance tracking,
  * and various prefix-based operations.
  * 
- * @author Your Name
- * @version 1.0
+ * @author Iliada Koumna
+ * @author Isabella Maria Nicolaou *
+ *  @version 1.0
  */
 
 public class CompressedTrie {
