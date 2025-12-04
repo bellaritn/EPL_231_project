@@ -3,7 +3,7 @@
  * compressed trie, classic trie, Robin Hood hashing, and the
  * text parsing and menu logic for the project.
  */
-package ID1369644.ID1377659;
+package ID1369644ID1377659;
 
 
 import java.io.BufferedReader;
@@ -36,6 +36,11 @@ public class TextParser {
     private CompressedTrie trie;
 
     /**
+     * The Trie instance where words will be added or modified.
+     */
+    private Trie classictrie;
+
+    /**
      * Constructor to initialize the TextParser with a CompressedTrie instance.
      * 
      * @param trie The CompressedTrie instance to be used for adding words and
@@ -43,8 +48,12 @@ public class TextParser {
      */
     public TextParser(CompressedTrie trie) {
         this.trie = trie;
+        this.classictrie=null;
     }
-
+    public TextParser(Trie classictrie) {
+    	this.classictrie= classictrie;
+    	this.trie=null;
+    }
     /**
      * Loads a dictionary from a specified file and performs the given operation.
      * 
@@ -54,18 +63,35 @@ public class TextParser {
      */
     public void loadDictionary(String fileName, char operation) {
 
-        if (operation != 'a' && operation != 'i') {
+        if (operation != 'a' && operation != 'i' && operation!='e') {
             System.out.println("ERROR: operation is not supported");
             System.out.println("please enter a: add Data or i : add Importance");
         }
+        if (operation == 'a' || operation == 'i') {
+            if (trie == null) {
+                System.out.println("ERROR: CompressedTrie is not initialized.");
+                return;
+            }
 
         if (operation == 'a') {
             addData(fileName);
-        } else {
+        } 
+        else {
+        
             modifyImportance(fileName);
         }
+        return;
 
     }
+        if (operation == 'e') {
+            if (classictrie == null) {
+                System.out.println("ERROR: classic Trie is not initialized.");
+                return;
+            }
+            addData2(fileName);
+        }
+    }
+        
 
     /**
      * Adds words from the specified file to the CompressedTrie.
@@ -92,6 +118,26 @@ public class TextParser {
             System.out.println("Error reading file.");
         }
     }
+    private void addData2(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+
+            String line;
+            while ((line = br.readLine()) != null && line.length() != 0) {
+                line = line.trim().toLowerCase();
+                boolean isValid = true;
+                for (int i = 0; i < line.length(); i++) {
+                    if (line.charAt(i) > 'z' || line.charAt(i) < 'a')
+                        isValid = false;
+                }
+                if (isValid) {
+                    classictrie.insert(line);
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading file.");
+        }
+    }
 
     /**
      * Modifies the importance of words in the CompressedTrie based on the specified
@@ -100,7 +146,7 @@ public class TextParser {
      * @param fileName The name of the file containing words whose importance will
      *                 be updated.
      */
-    private void modifyImportance(String fileName) {
+   private void modifyImportance(String fileName) {
         String line;
         String words[];
 
@@ -120,5 +166,6 @@ public class TextParser {
             System.out.println("Error reading file.");
         }
     }
+
 
 }
