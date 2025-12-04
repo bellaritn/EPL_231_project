@@ -1,0 +1,96 @@
+package ID1369644ID1377659;
+
+public class MemoryCalculator {
+	private static final int REFERENCE_SIZE=8;
+	private static final int INT_SIZE=4;
+	private static final int BOOLEAN_SIZE=1;
+	private static final int CHAR_SIZE=2;
+	private static final int OBJECT_OVERHEAD=16;
+	private static final int ARRAY_OVERHEAD=16;
+	
+	public static long calculateTrieMemory(Trie trie) {
+        if (trie == null || trie.root == null) {
+            return 0L;
+        }
+        int nodeCount = trie.countNodes();
+
+        long perNode =OBJECT_OVERHEAD+REFERENCE_SIZE+INT_SIZE+ARRAY_OVERHEAD+(long) Trie.alphabet_size * REFERENCE_SIZE;  // θέσεις παιδιών
+        long total =(long) nodeCount*perNode;
+        total+= OBJECT_OVERHEAD+REFERENCE_SIZE;
+        return total;
+    }
+    public static long calculateCompressedTrieMemory(CompressedTrie trie) {
+        if (trie==null || trie.root==null) {
+            return 0L;
+        }
+
+        long total=0L;
+        total+=OBJECT_OVERHEAD+REFERENCE_SIZE;
+        total+=calculateCompressedTrieNodeMemory(trie.root);
+
+        return total;
+    }	
+    private static long calculateCompressedTrieNodeMemory(CompressedTrieNode node) {
+    	if(node==null) {
+    		return 0L;
+    	}
+		long total=0L;
+		long nodeMemory =OBJECT_OVERHEAD+REFERENCE_SIZE+BOOLEAN_SIZE+INT_SIZE+3;  
+		total += nodeMemory;
+        Edge[] edges = node.getAllEdges();
+        int occupied = (edges == null ? 0 : edges.length);
+        int capacity = estimateHashTableCapacity(occupied);	
+        long hashTableMemory=OBJECT_OVERHEAD+REFERENCE_SIZE+ARRAY_OVERHEAD+(long)capacity*REFERENCE_SIZE+INT_SIZE+INT_SIZE+INT_SIZE+4; 
+        total += hashTableMemory;
+        if (edges != null) {
+            for (Edge e : edges) {
+                if (e!=null) {
+                	long edgeMemory = OBJECT_OVERHEAD+REFERENCE_SIZE+REFERENCE_SIZE+BOOLEAN_SIZE+7;   
+                    total += edgeMemory;
+                    if (e.label != null) {
+                        total += calculateStringMemory(e.label);
+                    }
+                    if (e.child != null) {
+                        total += calculateCompressedTrieNodeMemory(e.child);
+                    }
+                }
+            }
+    }
+
+        return total;
+    }
+    private static int estimateHashTableCapacity(int occupied) {
+        if (occupied<=0) {
+            return 3; 
+        }
+
+        int[] capacities={3, 7, 11, 17, 23, 29};
+
+        for (int capacity : capacities) {
+            if (occupied<=capacity*9/10){ 
+                return capacity;
+            }
+        }
+        return 29;
+    }
+    private static long calculateStringMemory(String str) {
+        if (str==null) {
+            return 0L;
+        }
+
+        long stringObject =OBJECT_OVERHEAD+REFERENCE_SIZE+INT_SIZE+4;              
+        long charArray=ARRAY_OVERHEAD+(long)str.length()*CHAR_SIZE;
+        return stringObject + charArray;
+    }
+    public static String formatMemory(long bytes) {
+        if (bytes < 1024) {
+            return bytes + " B";
+        } else if (bytes < 1024L * 1024L) {
+            return String.format("%.2f KB", bytes / 1024.0);
+        } else if (bytes < 1024L * 1024L * 1024L) {
+            return String.format("%.2f MB", bytes / (1024.0 * 1024.0));
+        } else {
+            return String.format("%.2f GB", bytes / (1024.0 * 1024.0 * 1024.0));
+        }
+    }
+}
